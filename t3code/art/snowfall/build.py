@@ -20,19 +20,55 @@ cap = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 26" preserveA
 <path d="M{" L".join(f"{x:.1f},{y+1.2:.1f}" for x, y in top)}" fill="none" stroke="#ffffff" stroke-width="1.4" opacity=".9"/>
 </svg>'''
 
-# --- little snowplow, facing right, with spray in front of the blade
-plow = '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 36">
-<g fill="#fff" opacity=".95"><circle cx="66" cy="10" r="2.2"/><circle cx="69" cy="16" r="1.6"/><circle cx="63" cy="5" r="1.5"/><circle cx="70" cy="7" r="1.1"/><circle cx="60" cy="2" r="1"/></g>
-<rect x="6" y="11" width="30" height="14" rx="3" fill="#f59e0b"/>
-<rect x="8" y="13" width="12" height="7" rx="1.5" fill="#2b3a55"/><rect x="9" y="14" width="10" height="5" rx="1" fill="#9fd3ff" opacity=".85"/>
-<rect x="22" y="5" width="13" height="10" rx="2" fill="#f59e0b"/><rect x="24" y="7" width="9" height="6" rx="1" fill="#9fd3ff" opacity=".9"/>
-<rect x="27" y="2" width="4" height="3" rx="1" fill="#ef4444"/>
-<rect x="36" y="18" width="8" height="3" fill="#6b7280"/>
-<path d="M44 9 Q53 17 44 29 L49 29 Q57 17 49 9 Z" fill="#d1d5db"/><path d="M44 9 Q53 17 44 29" stroke="#9ca3af" stroke-width="1.2" fill="none"/>
-<circle cx="13" cy="27" r="5" fill="#1f2937"/><circle cx="13" cy="27" r="2" fill="#9ca3af"/>
-<circle cx="31" cy="27" r="5" fill="#1f2937"/><circle cx="31" cy="27" r="2" fill="#9ca3af"/>
-<rect x="4" y="21" width="34" height="2" fill="#b45309"/>
-</svg>'''
+# --- snowplow sprites (64x30, facing right): amber cab, low hood, beacon, hollow wheels, curved blade
+plow = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 30">
+<defs><linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc24a"/><stop offset="1" stop-color="#e48a12"/></linearGradient>
+<linearGradient id="m" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9aa6b8"/><stop offset=".45" stop-color="#f4f7fb"/><stop offset="1" stop-color="#ffffff"/></linearGradient></defs>
+<circle cx="15.5" cy="4.2" r="4" fill="#ff8a3d" opacity=".28"/>
+<rect x="13" y="2.2" width="5" height="3.6" rx="1.2" fill="#ff7a3d"/>
+<rect x="5" y="5.5" width="22" height="15" rx="2.2" fill="url(#b)"/>
+<rect x="8.5" y="8.5" width="13" height="6.5" rx="1.2" fill="#3a4a66"/><rect x="9.5" y="9.4" width="11" height="4.8" rx=".8" fill="#8fcaf2"/>
+<path d="M10.5 9.4h3.2l-2.2 4.8h-2z" fill="#d7efff" opacity=".7"/>
+<rect x="25" y="11" width="18" height="9.5" rx="1.6" fill="url(#b)"/>
+<rect x="25" y="11" width="18" height="1.6" rx=".8" fill="#ffd77a" opacity=".8"/>
+<rect x="3" y="19.5" width="42" height="3" rx="1" fill="#4a3216"/>
+<rect x="42" y="15.5" width="7" height="2.6" fill="#59606c"/>
+<path d="M47 4 Q58 15 47 28.5 L51.5 28.5 Q62.5 15 51.5 4 Z" fill="url(#m)"/>
+<path d="M47 4 Q58 15 47 28.5" fill="none" stroke="#7d899c" stroke-width="1.1"/>
+<g fill="#141922" stroke="#97a1b2" stroke-width="1.7"><circle cx="12" cy="24.5" r="4.6"/><circle cx="35" cy="24.5" r="4.6"/></g>
+<g fill="#3b4352"><circle cx="12" cy="24.5" r="1.4"/><circle cx="35" cy="24.5" r="1.4"/></g>
+</svg>"""
+
+# snow heaped against the blade, sloping down into the drift ahead
+mound = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 28">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#e6eefb"/><stop offset="1" stop-color="#c9d8f2"/></linearGradient>
+<linearGradient id="f" x1="0" y1="0" x2="1" y2="0"><stop offset=".62" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<mask id="k"><rect width="42" height="28" fill="url(#f)"/></mask></defs>
+<g mask="url(#k)"><path d="M4 24.5 Q0 23 0 15 L0 6 Q1.5 0 6.5 1 Q11 2 15 5 Q22 9.5 30 11 Q36 12 42 12.5 L42 26 Q31 27.5 21 25.5 Q12 24.2 4 24.5 Z" fill="url(#g)"/>
+<path d="M0 6 Q1.5 0 6.5 1 Q11 2 15 5 Q22 9.5 30 11 Q36 12 42 12.5" fill="none" stroke="#ffffff" stroke-width="1.2"/></g>
+</svg>"""
+
+def spray(seed):
+    fr = random.Random(seed)
+    dots = "".join(f'<circle cx="{fr.uniform(2, 26):.1f}" cy="{fr.uniform(2, 18):.1f}" r="{fr.uniform(.7, 1.7):.1f}" opacity="{fr.uniform(.55, 1):.2f}"/>' for _ in range(9))
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 22">
+<path d="M2 22 Q6 6 26 2 Q16 10 14 22 Z" fill="#e8f0ff" opacity=".16"/><g fill="#ffffff">{dots}</g></svg>"""
+
+# chunks thrown off the end: lumpy blobs and loose powder
+def blob(w, h, seed):
+    fr = random.Random(seed)
+    pts = []
+    for k in range(10):
+        an = k / 10 * 2 * math.pi
+        rr = fr.uniform(.82, 1)
+        pts.append((w/2 + math.cos(an)*w/2*rr, h/2 + math.sin(an)*h/2*rr))
+    d = "M" + " L".join(f"{x:.1f},{y:.1f}" for x, y in pts) + " Z"
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}"><path d="{d}" fill="#f4f8ff" stroke="#c9d6ec" stroke-width=".8" stroke-linejoin="round"/></svg>"""
+
+def powder(seed):
+    fr = random.Random(seed)
+    dots = "".join(f'<circle cx="{fr.uniform(1.5, 16.5):.1f}" cy="{fr.uniform(1.5, 16.5):.1f}" r="{fr.uniform(.6, 1.4):.1f}"/>' for _ in range(7))
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 18"><g fill="#ffffff">{dots}</g></svg>'
 
 # --- frost crystals growing from a corner
 def frost(seed):
@@ -70,10 +106,136 @@ far_l = flakes(2, 16, 220, .8, 1.4, "140,164,204", .3, .55)
 
 FROST_TL = uri(frost(7))
 FROST_BR = uri(frost(9).replace('<g ', '<g transform="rotate(180 120 120)" '))
-CAP = uri(cap); PLOW = uri(plow)
+CAP = uri(cap); PLOW = uri(plow); MOUND = uri(mound); SPRAY_A = uri(spray(3)); SPRAY_B = uri(spray(5))
 
 bulbs = ["255,95,109", "255,207,122", "142,203,255", "134,239,172", "216,180,254"]
 bulb_layers = ",".join(f"radial-gradient(circle at {18+i*36}px 5px, rgba({c},1) 0 2.2px, rgba({c},.35) 3px, rgba({c},0) 6px)" for i, c in enumerate(bulbs))
+
+
+# --- motion: snow layers move by transform only (GPU), plow drives by transform, cap clears by clip-path
+def sway_frames(name, amp, tile, cycles, phase, n=24):
+    ks = []
+    for k in range(n + 1):
+        t = k / n
+        x = amp * math.sin(2 * math.pi * cycles * t + phase)
+        ks.append(f"{t*100:.2f}% {{ transform: translate3d({x:.2f}px, {tile*t:.2f}px, 0); }}")
+    return f"@keyframes {name} {{ " + " ".join(ks) + " }"
+
+# plow drive: p goes 0..1 between 58% and 80% of the 42s loop
+D0, D1, END = 58.0, 80.0, 84.0
+SPRAY_ON, OFF = "58px 0px", "58px -60px"
+spray_ks = [f"0% {{ background-position: {OFF}, {OFF}, 0px 14px, 60px 22px; }}"]
+t, flip = D0, 0
+while t < D1:
+    a_, b_ = (SPRAY_ON, OFF) if flip == 0 else (OFF, SPRAY_ON)
+    spray_ks.append(f"{t:.2f}% {{ background-position: {a_}, {b_}, 0px 14px, 60px 22px; }}")
+    t += 0.4; flip ^= 1
+spray_ks.append(f"{D1:.2f}% {{ background-position: {OFF}, {OFF}, 0px 14px, 60px 22px; }}")
+spray_kf = "@keyframes sf-spray { " + " ".join(spray_ks) + " }"
+
+# chunks thrown off the end of the composer, falling under gravity
+# cap element extends 100px past the drift's right end; x is measured from the drift's end
+chunks = [  # svg, w, h, x0, y0, vx, vy
+    (blob(14, 9, 1), 14, 9, -12, 6, 40, -24),
+    (blob(10, 7, 2), 10, 7, -6, 8, 58, -14),
+    (blob(8, 6, 3), 8, 6, -14, 10, 26, -6),
+    (blob(11, 8, 4), 11, 8, -2, 4, 70, -30),
+    (powder(11), 18, 18, -8, 0, 64, -34),
+    (powder(12), 18, 18, -4, 4, 44, -20),
+    (powder(13), 18, 18, -10, 2, 82, -10),
+]
+G = 105.0
+HIDE = "right 0px top -80px"
+T = (END - D1) / 100 * 42
+chunk_layers = ", ".join(f"{uri(c[0])} no-repeat" for c in chunks)
+chunk_sizes = ", ".join(f"{c[1]}px {c[2]}px" for c in chunks)
+def chunk_pos(tt):
+    out = []
+    for _, w, h, x0, y0, vx, vy in chunks:
+        x = x0 + vx*tt; y = y0 + vy*tt + .5*G*tt*tt
+        out.append(f"right {100 - x - w:.1f}px top {y:.1f}px")
+    return ", ".join(out)
+hide_all = ", ".join([HIDE]*len(chunks))
+cap_ks = [f"0%, {D1-.01:.2f}% {{ background-position: left 0px top 0px, {hide_all}; }}"]
+n = 16
+for k in range(n + 1):
+    tt = T * k / n
+    cap_ks.append(f"{D1 + (END-D1)*k/n:.2f}% {{ background-position: left 0px top 0px, {chunk_pos(tt)}; }}")
+cap_ks.append(f"{END+.01:.2f}%, 100% {{ background-position: left 0px top 0px, {hide_all}; }}")
+cap_ks += [
+    f"0%, {D0}% {{ clip-path: inset(-20px 0 0 0); opacity: 1; }}",
+    f"{D1}% {{ clip-path: inset(-20px 0 0 calc(100% - 100px)); opacity: 1; }}",
+    f"{END-1.2:.2f}% {{ opacity: 1; }}",
+    f"{END}% {{ opacity: 0; }}",
+    "88% { clip-path: inset(-20px 0 0 calc(100% - 100px)); opacity: 0; }",
+    "88.1% { clip-path: inset(-20px 0 0 0); opacity: 0; }",
+    "100% { clip-path: inset(-20px 0 0 0); opacity: 1; }",
+]
+cap_kf = "@keyframes sf-cap { " + " ".join(cap_ks) + " }"
+
+SIZES_ON = "28px 22px, 28px 22px, 64px 30px, 42px 28px"
+SIZES_OFF = "28px 22px, 28px 22px, 64px 30px, 0px 0px"
+plow_kf = f"""@keyframes sf-plow {{
+  0%, {D0-.01:.2f}% {{ transform: translateX(-66px); opacity: 0; background-size: {SIZES_ON}; }}
+  {D0}% {{ transform: translateX(-66px); opacity: 0; }}
+  {D0+.6:.2f}% {{ opacity: 1; }}
+  {D1}% {{ transform: translateX(calc(100% - 86px)); opacity: 1; background-size: {SIZES_ON}; }}
+  {D1+.01:.2f}% {{ background-size: {SIZES_OFF}; }}
+  {END}% {{ transform: translateX(calc(100% - 16px)); opacity: 0; }}
+  100% {{ transform: translateX(calc(100% - 16px)); opacity: 0; background-size: {SIZES_OFF}; }}
+}}"""
+
+MOTION = f"""/* Falling snow: two depths that drift and sway, faded behind the text.
+   Only transform animates, so the GPU moves the layers without repainting them. */
+[data-workspace-area="conversation"]::before,
+[data-workspace-area="conversation"]::after {{
+  content: ""; position: absolute; left: -40px; right: -40px; bottom: -40px; z-index: -1; pointer-events: none; will-change: transform;
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 18%, rgba(0,0,0,.35) 34%, rgba(0,0,0,.35) 66%, #000 82%, #000 100%);
+  mask-image: linear-gradient(90deg, #000 0%, #000 18%, rgba(0,0,0,.35) 34%, rgba(0,0,0,.35) 66%, #000 82%, #000 100%);
+}}
+[data-workspace-area="conversation"]::before {{
+  top: -360px; background-image: {near_d}; background-size: 320px 320px;
+  animation: sf-near 11s linear infinite;
+}}
+[data-workspace-area="conversation"]::after {{
+  top: -260px; background-image: {far_d}; background-size: 220px 220px;
+  animation: sf-far 19s linear infinite;
+}}
+:root:not(.dark) [data-workspace-area="conversation"]::before {{ background-image: {near_l}; }}
+:root:not(.dark) [data-workspace-area="conversation"]::after {{ background-image: {far_l}; }}
+{sway_frames("sf-near", 14, 320, 1, 0)}
+{sway_frames("sf-far", 12, 220, 2, 1)}
+
+/* Snow piled on the composer; a plow pushes it along and throws it off the end */
+[data-chat-composer-main-surface="true"] {{ position: relative; }}
+[data-chat-composer-main-surface="true"]::before {{
+  content: ""; position: absolute; left: 10px; right: -100px; top: -16px; height: 140px; z-index: 40; pointer-events: none;
+  background: {CAP} no-repeat, {chunk_layers};
+  background-size: calc(100% - 100px) 22px, {chunk_sizes};
+  background-position: left 0px top 0px, {hide_all};
+  filter: drop-shadow(0 2px 2px rgba(0,0,0,.3));
+  animation: sf-cap 42s linear infinite;
+}}
+[data-chat-composer-main-surface="true"]::after {{
+  content: "" !important; display: block !important; position: absolute !important; top: -44px !important; left: 0 !important; right: auto !important; bottom: auto !important;
+  width: 100%; height: 52px; z-index: 41 !important; pointer-events: none;
+  border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+  background: {SPRAY_A} no-repeat, {SPRAY_B} no-repeat, {PLOW} no-repeat, {MOUND} no-repeat;
+  background-size: {SIZES_ON};
+  background-position: {OFF}, {OFF}, 0px 14px, 60px 22px;
+  filter: drop-shadow(0 2px 3px rgba(0,0,0,.45));
+  opacity: 0; transform: translateX(-66px);
+  animation: sf-plow 42s linear infinite, sf-spray 42s step-end infinite;
+}}
+{cap_kf}
+{plow_kf}
+{spray_kf}
+@media (prefers-reduced-motion: reduce) {{
+  [data-workspace-area="conversation"]::before, [data-workspace-area="conversation"]::after,
+  [data-chat-composer-main-surface="true"]::before {{ animation: none !important; }}
+  [data-chat-composer-main-surface="true"]::after {{ display: none !important; }}
+}}
+"""
 
 css = f"""svg.lucide {{ stroke-width: 1.75; }}
 ::selection {{ background: rgba(142,203,255,.3); }}
@@ -93,68 +255,11 @@ css = f"""svg.lucide {{ stroke-width: 1.75; }}
 }}
 .messages-timeline-scroll {{ background: transparent !important; }}
 
-/* Falling snow: two depths that drift and sway, faded behind the text */
-[data-workspace-area="conversation"]::before,
-[data-workspace-area="conversation"]::after {{
-  content: ""; position: absolute; inset: -40px; z-index: -1; pointer-events: none;
-  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 18%, rgba(0,0,0,.35) 34%, rgba(0,0,0,.35) 66%, #000 82%, #000 100%);
-  mask-image: linear-gradient(90deg, #000 0%, #000 18%, rgba(0,0,0,.35) 34%, rgba(0,0,0,.35) 66%, #000 82%, #000 100%);
-}}
-[data-workspace-area="conversation"]::before {{
-  background-image: {near_d}; background-size: 320px 320px;
-  animation: sf-fall-near 11s linear infinite, sf-sway 6s ease-in-out infinite alternate;
-}}
-[data-workspace-area="conversation"]::after {{
-  background-image: {far_d}; background-size: 220px 220px;
-  animation: sf-fall-far 19s linear infinite, sf-sway 8s ease-in-out -3s infinite alternate;
-}}
-:root:not(.dark) [data-workspace-area="conversation"]::before {{ background-image: {near_l}; }}
-:root:not(.dark) [data-workspace-area="conversation"]::after {{ background-image: {far_l}; }}
-@keyframes sf-fall-near {{ from {{ background-position: 0 0; }} to {{ background-position: 0 320px; }} }}
-@keyframes sf-fall-far {{ from {{ background-position: 0 0; }} to {{ background-position: 220px 220px; }} }}
-@keyframes sf-sway {{ from {{ transform: translateX(-14px); }} to {{ transform: translateX(14px); }} }}
-
-/* Snow piled on the composer, cleared now and then by a little plow */
-[data-chat-composer-main-surface="true"] {{ position: relative; }}
-[data-chat-composer-main-surface="true"]::before {{
-  content: ""; position: absolute; left: 10px; right: 10px; top: -16px; height: 22px; z-index: 40; pointer-events: none;
-  background: {CAP} center / 100% 100% no-repeat;
-  filter: drop-shadow(0 2px 2px rgba(0,0,0,.3));
-  animation: sf-cap 42s linear infinite;
-}}
-[data-chat-composer-main-surface="true"]::after {{
-  content: "" !important; display: block !important; position: absolute !important; top: -25px !important; right: auto !important; bottom: auto !important; left: -80px; width: 56px; height: 28px; z-index: 41 !important; pointer-events: none;
-  border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
-  background: {PLOW} center / contain no-repeat;
-  filter: drop-shadow(0 2px 3px rgba(0,0,0,.45));
-  opacity: 0;
-  animation: sf-plow 42s linear infinite;
-}}
-@keyframes sf-cap {{
-  0%, 58% {{ clip-path: inset(-20px 0 0 0); opacity: 1; }}
-  80% {{ clip-path: inset(-20px 0 0 100%); opacity: 1; }}
-  88% {{ clip-path: inset(-20px 0 0 100%); opacity: 0; }}
-  88.1% {{ clip-path: inset(-20px 0 0 0); opacity: 0; }}
-  100% {{ clip-path: inset(-20px 0 0 0); opacity: 1; }}
-}}
-@keyframes sf-plow {{
-  0%, 57.9% {{ left: -80px; opacity: 0; }}
-  58% {{ left: -40px; opacity: 1; }}
-  80% {{ left: calc(100% - 40px); opacity: 1; }}
-  84% {{ left: calc(100% + 6px); opacity: 0; }}
-  100% {{ left: calc(100% + 6px); opacity: 0; }}
-}}
-@media (prefers-reduced-motion: reduce) {{
-  [data-workspace-area="conversation"]::before, [data-workspace-area="conversation"]::after,
-  [data-chat-composer-main-surface="true"]::before {{ animation: none !important; }}
-  [data-chat-composer-main-surface="true"]::after {{ display: none !important; }}
-}}
-
-/* Frosted composer */
+{MOTION}
+/* Frosted composer (no backdrop blur: blurring moving snow every frame is what costs GPU) */
 [data-slot="composer-host"] {{ border-radius: 18px !important; transition: box-shadow .2s ease; }}
 .dark [data-slot="composer-host"] {{
-  background: {FROST_TL} left top / 230px 230px no-repeat, {FROST_BR} right bottom / 230px 230px no-repeat, rgba(13,19,31,.74) !important;
-  backdrop-filter: blur(18px) saturate(150%);
+  background: {FROST_TL} left top / 230px 230px no-repeat, {FROST_BR} right bottom / 230px 230px no-repeat, rgba(13,19,31,.9) !important;
   box-shadow: 0 0 0 1px rgba(170,210,255,.16), 0 14px 40px rgba(0,0,0,.45) !important;
 }}
 .dark [data-slot="composer-host"]:focus-within {{ box-shadow: 0 0 0 1px rgba(142,203,255,.5), 0 0 50px rgba(142,203,255,.12), 0 14px 40px rgba(0,0,0,.45) !important; }}
@@ -162,11 +267,10 @@ css = f"""svg.lucide {{ stroke-width: 1.75; }}
 
 /* Header: frosted glass with a string of holiday lights */
 .dark [data-chat-header] {{
-  background: {bulb_layers}, rgba(7,11,18,.6) !important;
+  background: {bulb_layers}, rgba(7,11,18,.88) !important;
   background-size: 180px 10px, 180px 10px, 180px 10px, 180px 10px, 180px 10px, auto !important;
   background-position: left bottom !important;
   background-repeat: repeat-x, repeat-x, repeat-x, repeat-x, repeat-x, no-repeat !important;
-  backdrop-filter: blur(14px) saturate(140%);
   border-bottom: 1px solid rgba(170,210,255,.08) !important;
 }}
 
@@ -190,7 +294,7 @@ css = f"""svg.lucide {{ stroke-width: 1.75; }}
 
 /* Tables: frosted card */
 .chat-markdown .chat-markdown-table-container > :first-child {{ border-radius: 12px !important; overflow: hidden !important; }}
-.dark .chat-markdown .chat-markdown-table-container > :first-child {{ background: linear-gradient(180deg, rgba(18,27,43,.88), rgba(11,17,28,.88)) !important; border: 1px solid rgba(170,210,255,.16) !important; box-shadow: 0 10px 30px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.04) !important; backdrop-filter: blur(10px); }}
+.dark .chat-markdown .chat-markdown-table-container > :first-child {{ background: linear-gradient(180deg, rgba(18,27,43,.95), rgba(11,17,28,.95)) !important; border: 1px solid rgba(170,210,255,.16) !important; box-shadow: 0 10px 30px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.04) !important; }}
 :root:not(.dark) .chat-markdown .chat-markdown-table-container > :first-child {{ background: #fff !important; border: 1px solid #d9e4f2 !important; box-shadow: 0 6px 18px rgba(40,70,120,.06) !important; }}
 .chat-markdown .chat-markdown-table-container :is(th,td) {{ padding: .6rem .9rem !important; border: 0 !important; }}
 .chat-markdown .chat-markdown-table-container :is(th,td):first-child {{ padding-inline-start: 1rem !important; }}
@@ -205,7 +309,7 @@ css = f"""svg.lucide {{ stroke-width: 1.75; }}
 .dark .chat-markdown .chat-markdown-table-container td:first-child {{ color: #eef4fb; font-weight: 500; }}
 
 .chat-markdown-codeblock {{ border-radius: 12px !important; border: 1px solid rgba(170,210,255,.14) !important; }}
-.dark .chat-markdown-codeblock {{ background: rgba(9,14,23,.9) !important; box-shadow: 0 8px 28px rgba(0,0,0,.3); backdrop-filter: blur(10px); }}
+.dark .chat-markdown-codeblock {{ background: rgba(9,14,23,.95) !important; box-shadow: 0 8px 28px rgba(0,0,0,.3); }}
 :root:not(.dark) .chat-markdown-codeblock {{ border-color: #d9e4f2 !important; }}
 
 /* Sidebar: a moonlit wash, and a candy-cane pill on the selected thread */

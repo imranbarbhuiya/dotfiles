@@ -1,4 +1,4 @@
-# T3 Code
+# T3 Code themes
 
 ## Nightfall theme
 
@@ -31,3 +31,31 @@ cwebp -q 90 /tmp/nightfall.png -o ~/.t3/userdata/themes/nightfall.webp
 ```
 
 `render.js` expects Playwright under `~/.local/share/playwright`.
+
+## Snowfall theme
+
+A winter theme: a moonlit snowy valley with a cabin and string lights behind the chat, falling snow in two layers, a snow pile on the composer that a little plow clears every 42 seconds, frost on the composer, holiday lights under the header, and a candy-cane pill on the selected thread. Light mode uses pale ice tones with the same snow. Motion stops when Reduce Motion is on.
+
+![Snowfall background](art/snowfall/preview.jpg)
+
+- `themes/snowfall.json` and `themes/snowfall.webp`: the theme and its background.
+- `art/snowfall/gen.py`: draws the background SVG.
+- `art/snowfall/build.py`: writes the theme JSON and CSS, including the inline SVGs for the snow pile, plow and frost.
+
+### Install
+
+```sh
+mkdir -p ~/.t3/userdata/themes
+cp t3code/themes/snowfall.json t3code/themes/snowfall.webp ~/.t3/userdata/themes/
+```
+
+### Rebuild
+
+```sh
+mkdir -p /tmp/snow-art
+python3 t3code/art/snowfall/gen.py            # -> /tmp/snow-art/snowfall.svg
+node t3code/art/render.js /tmp/snow-art/snowfall.svg /tmp/snow-art/snowfall.png
+cwebp -q 90 /tmp/snow-art/snowfall.png -o ~/.t3/userdata/themes/snowfall.webp
+python3 t3code/art/snowfall/build.py          # -> /tmp/snow-art/snowfall.json
+cp /tmp/snow-art/snowfall.json ~/.t3/userdata/themes/
+```

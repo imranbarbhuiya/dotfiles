@@ -1,4 +1,4 @@
-import json, math, random, urllib.parse
+import json, math, os, random, sys, urllib.parse
 
 def uri(svg):
     return 'url("data:image/svg+xml,' + urllib.parse.quote(svg, safe=" =:/,;-.") + '")'
@@ -71,7 +71,7 @@ def powder(seed):
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 18"><g fill="#ffffff">{dots}</g></svg>'
 
 # --- frost crystals growing from a corner
-def frost(seed):
+def frost(seed, color="#e6f1ff", op=1.0):
     fr = random.Random(seed)
     lines = []
     def branch(x, y, ang, length, depth):
@@ -87,8 +87,8 @@ def frost(seed):
         branch(x2, y2, ang + fr.uniform(-.25, .25), length*fr.uniform(.55, .75), depth-1)
     for k in range(6):
         branch(0, 0, math.radians(fr.uniform(5, 85)), fr.uniform(60, 120), 4)
-    body = "".join(f'<path d="{"".join(f"M{a:.0f} {b:.0f}L{c:.0f} {d:.0f}" for a, b, c, d, q in lines if q == dp)}" stroke-width="{.35+dp*.18:.2f}" stroke-opacity="{.05+dp*.035:.2f}"/>' for dp in range(1, 6))
-    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240"><g stroke="#e6f1ff" stroke-linecap="round" fill="none">{body}</g></svg>'
+    body = "".join(f'<path d="{"".join(f"M{a:.0f} {b:.0f}L{c:.0f} {d:.0f}" for a, b, c, d, q in lines if q == dp)}" stroke-width="{.35+dp*.18:.2f}" stroke-opacity="{(.05+dp*.035)*op:.2f}"/>' for dp in range(1, 6))
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240"><g stroke="{color}" stroke-linecap="round" fill="none">{body}</g></svg>'
 
 def flakes(seed, n, tile, rmin, rmax, color, amin, amax):
     fr = random.Random(seed)
@@ -106,6 +106,11 @@ far_l = flakes(2, 16, 220, .8, 1.4, "140,164,204", .3, .55)
 
 FROST_TL = uri(frost(7))
 FROST_BR = uri(frost(9).replace('<g ', '<g transform="rotate(180 120 120)" '))
+FROST_TL_L = uri(frost(7, "#5d82b4", 1.6))
+FROST_BR_L = uri(frost(9, "#5d82b4", 1.6).replace('<g ', '<g transform="rotate(180 120 120)" '))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import day
+DAY = uri(day.scene())
 CAP = uri(cap); PLOW = uri(plow); MOUND = uri(mound); SPRAY_A = uri(spray(3)); SPRAY_B = uri(spray(5))
 
 bulbs = ["255,95,109", "255,207,122", "142,203,255", "134,239,172", "216,180,254"]
@@ -251,7 +256,10 @@ css = f"""svg.lucide {{ stroke-width: 1.75; }}
 }}
 :root:not(.dark) [data-workspace-area="conversation"] {{
   position: relative; isolation: isolate; overflow: hidden;
-  background: radial-gradient(1200px 600px at 80% -10%, rgba(142,203,255,.18), transparent 60%), linear-gradient(180deg, #f3f7fc, #e9f0f9) !important;
+  background:
+    radial-gradient(ellipse 40% 85% at 50% 42%, rgba(246,249,253,.9) 0%, rgba(246,249,253,.8) 58%, rgba(246,249,253,.3) 100%),
+    {DAY} center bottom / cover no-repeat,
+    #eef3f9 !important;
 }}
 .messages-timeline-scroll {{ background: transparent !important; }}
 
@@ -263,7 +271,12 @@ css = f"""svg.lucide {{ stroke-width: 1.75; }}
   box-shadow: 0 0 0 1px rgba(170,210,255,.16), 0 14px 40px rgba(0,0,0,.45) !important;
 }}
 .dark [data-slot="composer-host"]:focus-within {{ box-shadow: 0 0 0 1px rgba(142,203,255,.5), 0 0 50px rgba(142,203,255,.12), 0 14px 40px rgba(0,0,0,.45) !important; }}
-:root:not(.dark) [data-slot="composer-host"] {{ box-shadow: 0 0 0 1px #d6e2f1, 0 10px 28px rgba(40,70,120,.08) !important; }}
+:root:not(.dark) [data-slot="composer-host"] {{
+  background: {FROST_TL_L} left top / 230px 230px no-repeat, {FROST_BR_L} right bottom / 230px 230px no-repeat, rgba(255,255,255,.94) !important;
+  box-shadow: 0 0 0 1px #cddbeb, 0 12px 32px rgba(40,70,120,.12) !important;
+}}
+:root:not(.dark) [data-slot="composer-host"]:focus-within {{ box-shadow: 0 0 0 1px rgba(47,116,192,.55), 0 0 40px rgba(47,116,192,.1), 0 12px 32px rgba(40,70,120,.12) !important; }}
+:root:not(.dark) [data-chat-composer-main-surface="true"]::before {{ filter: drop-shadow(0 1px 1px rgba(50,80,130,.45)) drop-shadow(0 0 3px rgba(80,110,160,.25)); }}
 
 /* Header: frosted glass with a string of holiday lights */
 .dark [data-chat-header] {{
@@ -272,6 +285,14 @@ css = f"""svg.lucide {{ stroke-width: 1.75; }}
   background-position: left bottom !important;
   background-repeat: repeat-x, repeat-x, repeat-x, repeat-x, repeat-x, no-repeat !important;
   border-bottom: 1px solid rgba(170,210,255,.08) !important;
+}}
+
+:root:not(.dark) [data-chat-header] {{
+  background: {bulb_layers}, rgba(243,247,252,.92) !important;
+  background-size: 180px 10px, 180px 10px, 180px 10px, 180px 10px, 180px 10px, auto !important;
+  background-position: left bottom !important;
+  background-repeat: repeat-x, repeat-x, repeat-x, repeat-x, repeat-x, no-repeat !important;
+  border-bottom: 1px solid #d6e1ee !important;
 }}
 
 /* Messages */
@@ -359,10 +380,24 @@ theme = {
     "searchMatchBackground": "#2e4a6e", "searchMatchActiveBackground": "#8ecbff", "searchMatchActiveForeground": "#06121f",
     "terminalBackground": "#060910", "terminalForeground": "#d8e3f0", "terminalCursor": "#8ecbff", "terminalSelection": "#22395a",
     "error": "#ff6b7d", "warning": "#ffcf7a"},
-  "variants": {"light": {"canvas": "#f3f7fc", "chrome": "#f3f7fc", "toolbar": "#f3f7fc", "surface": "#ffffff", "surfaceRaised": "#ffffff",
-    "text": "#16202e", "textMuted": "#5d6b80", "border": "#d9e4f2", "accent": "#2b6cb0", "accentForeground": "#ffffff", "focus": "#2b6cb0",
-    "messageSurface": "#e3effc", "messageForeground": "#16202e", "codeBackground": "#eef3f9", "sidebar": "#eaf1f9",
-    "sidebarRowHover": "#e0e9f4", "sidebarRowSelected": "#d7e6f7", "sidebarBorder": "#d9e4f2"}},
+  "variants": {"light": {
+    "canvas": "#f2f6fb", "chrome": "#eef3f9", "toolbar": "#eef3f9", "toolbarForeground": "#1a2433", "toolbarBorder": "#d6e1ee",
+    "toolbarControl": "#e3ebf5", "toolbarControlForeground": "#2c3a4f", "toolbarControlHover": "#d8e3f0",
+    "surface": "#ffffff", "surfaceRaised": "#ffffff", "surfaceOverlay": "#ffffff", "text": "#16202e", "textMuted": "#5b6a80",
+    "border": "#d6e1ee", "input": "#ffffff", "focus": "#2f74c0", "accent": "#2f74c0", "accentForeground": "#ffffff",
+    "secondary": "#e6eef8", "secondaryForeground": "#1f2d42", "muted": "#eaf0f7", "mutedForeground": "#5f6e84",
+    "placeholder": "#8b98ab", "secondaryLabel": "#5b6a80", "iconMuted": "#7a889c",
+    "error": "#d63a4e", "errorForeground": "#ffffff", "errorSurface": "#fdecef",
+    "warning": "#b7791f", "warningForeground": "#ffffff", "warningSurface": "#fdf3e1",
+    "update": "#2f74c0", "updateForeground": "#ffffff", "updateSurface": "#e4effb",
+    "accentSurface": "#e1edfa", "accentSurfaceForeground": "#1d4f8a",
+    "messageSurface": "#e3effc", "messageForeground": "#16202e", "messageAction": "#e6eef8", "messageActionForeground": "#2c3a4f", "messageActionHover": "#d8e3f0",
+    "codeBackground": "#eef3f9", "codeForeground": "#1f2d42",
+    "searchMatchBackground": "#cfe2f8", "searchMatchForeground": "#16202e", "searchMatchActiveBackground": "#2f74c0", "searchMatchActiveForeground": "#ffffff",
+    "sidebar": "#eaf1f9", "sidebarForeground": "#1f2a3a", "sidebarMutedForeground": "#6a7890", "sidebarControlSurface": "#e0e9f4",
+    "sidebarRowHover": "#e0e9f4", "sidebarRowActive": "#d7e6f7", "sidebarRowSelected": "#d7e6f7", "sidebarBorder": "#d6e1ee",
+    "terminalBackground": "#f7f9fc", "terminalForeground": "#1f2d42", "terminalCursor": "#2f74c0", "terminalSelection": "#cfe2f8",
+    "terminalScrollbar": "#c9d6e6", "terminalScrollbarHover": "#aebfd6"}},
   "css": css,
 }
 json.dump(theme, open("/tmp/snow-art/snowfall.json", "w"), indent=2)

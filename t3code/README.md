@@ -34,14 +34,17 @@ cwebp -q 90 /tmp/nightfall.png -o ~/.t3/userdata/themes/nightfall.webp
 
 ## Snowfall theme
 
-A winter theme: a moonlit snowy valley with a cabin and string lights behind the chat, falling snow in two layers, a snow pile on the composer that a little plow pushes along and throws off the end every 42 seconds, frost on the composer, holiday lights under the header, and a candy-cane pill on the selected thread. Light mode uses pale ice tones with the same snow. Motion stops when Reduce Motion is on.
+A winter theme: a moonlit snowy valley with a cabin and string lights behind the chat, falling snow in two layers, a snow pile on the composer that a little plow pushes along and throws off the end every 42 seconds, frost on the composer, holiday lights under the header, and a candy-cane pill on the selected thread. Light mode is a sunny snowy valley with a red-roofed cabin, drawn as a small inline SVG (`art/snowfall/day.py`), with a full ice-blue palette so none of T3's default light colors show through. Motion stops when Reduce Motion is on.
 
 The snow layers and the plow move by `transform` only, so the GPU moves them without repainting, and nothing over the snow uses `backdrop-filter` (re-blurring moving snow every frame is what made an earlier version cost about a third of a CPU core). It now uses about 5% of one core while visible.
 
 ![Snowfall background](art/snowfall/preview.jpg)
 
+![Snowfall in light mode](art/snowfall/preview-light.jpg)
+
 - `themes/snowfall.json` and `themes/snowfall.webp`: the theme and its background.
 - `art/snowfall/gen.py`: draws the background SVG.
+- `art/snowfall/day.py`: draws the light-mode valley that `build.py` inlines into the CSS.
 - `art/snowfall/build.py`: writes the theme JSON and CSS, including the inline SVGs for the snow pile, plow and frost.
 
 ### Install

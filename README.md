@@ -111,7 +111,7 @@ Secrets, authentication state, local agent state, sessions, databases, logs, soc
 
 The editor settings mirror Cursor's user settings and keybindings. Private SSH
 host mappings are omitted from the editor snapshot. Git configuration includes
-SSH signing through 1Password and GitHub CLI credential-helper commands; it
+SSH signing through 1Password and rewrites GitHub HTTPS URLs to SSH; it
 contains a public signing key, not private key material.
 
 For the other configs, copy or link the matching paths after reviewing them:

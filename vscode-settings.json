@@ -21,7 +21,6 @@
   "editor.inlayHints.enabled": "on",
   "editor.inlineSuggest.enabled": true,
   "editor.inlineSuggest.suppressSuggestions": true,
-  "editor.lineNumbers": "relative",
   "editor.linkedEditing": true,
   "editor.minimap.autohide": false,
   "editor.minimap.renderCharacters": false,

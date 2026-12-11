@@ -17,7 +17,7 @@ docker compose down       # stop (data survives)
 
 | Service  | Host port     | Credentials             | Notes                          |
 | -------- | ------------- | ----------------------- | ------------------------------ |
-| MongoDB  | `27017`       | none (no auth)          | `mongo:8.2` (8.3 needs a kernel fix) |
+| MongoDB  | `27017`       | none (no auth)          | `mongo:8.2` (8.3 needs a kernel fix); single-member replica set `rs0`, so transactions work |
 | Postgres | `5432`        | `postgres` / `postgres` | `postgres:18`                  |
 | Redis    | `6380`        | none                    | `redis:8-alpine`, AOF on       |
 | RabbitMQ | `5672`        | `dev` / `dev`           | delayed-message plugin enabled |

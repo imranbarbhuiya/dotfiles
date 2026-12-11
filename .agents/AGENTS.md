@@ -51,7 +51,7 @@ Screenshots and videos in a PR:
 
 ## Shell
 
-Claude Code's Bash tool runs Homebrew bash 5, set by `CLAUDE_CODE_SHELL` in each profile's `settings.json`. My terminal and other agents' shells are zsh. If `echo $ZSH_VERSION` prints a version, you are in zsh: unquoted `$VAR` is not word-split, an unmatched glob is an error and a word starting with `=` expands to a command path, so run loops, arrays and variable expansion as `bash -c '...'` there.
+Claude Code's Bash tool runs Homebrew bash 5, set by `CLAUDE_CODE_SHELL` in each profile's `settings.json`. My terminal is zsh.
 
 PATH and exported variables for both shells live in `~/.shellenv`. Add new ones there, not in `.zshrc` or `.bashrc`.
 

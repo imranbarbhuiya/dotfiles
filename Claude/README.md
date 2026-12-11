@@ -12,7 +12,7 @@ intentionally excluded.
 - `bin/skills-doctor` — inspect missing skills, conflicts, invalid skills, and stale links without changing files
 - `bin/settings-sync` — merge the shared `settings.json` into every local profile's settings
 - `bin/memory-sync` (also `hooks/memory-sync`) — share auto-memory between chosen profiles and keep T3 scratch-folder memory
-- `hooks/guard-bash` — PreToolUse hook that blocks `--no-verify` on git commit/push/merge/rebase unless prefixed with `ALLOW_NO_VERIFY=1`, and `git worktree remove` on a worktree with uncommitted work (untracked symlinks such as a linked `node_modules` are ignored)
+- `hooks/guard-bash` — PreToolUse hook that blocks `--no-verify` on git commit/push/merge/rebase unless prefixed with `ALLOW_NO_VERIFY=1`, `git worktree remove` on a worktree with uncommitted work (untracked symlinks such as a linked `node_modules` are ignored), and killing processes by name (`killall`, unscoped `pkill`, `kill` fed from `pgrep` or `ps | grep`, `kill -1`), including inside `bash -c`, `eval` and `ssh` commands
 
 
 ## Personal and work profiles

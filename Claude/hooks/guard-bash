@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 import json
 import os
+import re
 import shlex
 import subprocess
 import sys
@@ -94,12 +95,104 @@ def check(tokens, cwd):
                 )
 
 
+KILL_HELP = (
+    "Stop only processes you started, by PID:\n"
+    "- record the PID when you start it: `cmd > /tmp/x.log 2>&1 & echo $! > /tmp/x.pid`, later `kill $(cat /tmp/x.pid)`\n"
+    "- its children too: `pkill -P <pid>` (options before any pattern) or the group: `kill -- -<pgid>`\n"
+    "- by port: `lsof -ti tcp:<port>`, confirm the cwd with `lsof -a -p <pid> -d cwd` is your folder, then `kill <pid>`\n"
+    "- `pgrep -lf <pattern>` only to list and look; never feed name matches into kill."
+)
+# pkill/pgrep options that limit matches to one process tree or pidfile.
+SCOPING = {"-P", "-g", "-F"}
+# BSD pkill/pgrep options that take a value.
+VALUED = {"-F", "-G", "-g", "-J", "-M", "-N", "-P", "-t", "-U", "-u", "-s"}
+
+
+def process_match_scoped(args):
+    """True when a pkill/pgrep call is limited to a parent PID, a group or a pidfile.
+
+    macOS pkill stops reading options at the first pattern, so anything after it
+    (like `-U 501`) becomes another pattern; scoping must come first.
+    """
+    scoped = False
+    i = 0
+    while i < len(args) and args[i].startswith("-"):
+        flag = args[i]
+        if flag in SCOPING:
+            scoped = True
+        if flag in VALUED:
+            i += 1
+        i += 1
+    if any(a.startswith("-") for a in args[i:]):
+        return False
+    return scoped
+
+
+def check_kill(tokens):
+    for idx, token in enumerate(tokens):
+        name = os.path.basename(token)
+        args = tokens[idx + 1 :]
+        if name == "killall":
+            block(f"Blocked: killall stops every process with that name, including the user's apps.\n{KILL_HELP}")
+        if name == "pkill" and not process_match_scoped(args):
+            block(
+                "Blocked: pkill by name or command line matches the user's own apps too "
+                "(on macOS, options after the pattern become extra patterns: `pkill -f x -U 501` "
+                f"killed Chrome, Discord, Raycast and T3).\n{KILL_HELP}"
+            )
+        if name == "kill":
+            targets = list(args)
+            if targets[:1] in (["-s"], ["-n"]):
+                targets = targets[2:]
+            elif len(targets) > 1 and targets[0].startswith("-") and targets[0] != "--":
+                targets = targets[1:]  # the signal, like -9 or -TERM
+            if targets[:1] == ["--"]:
+                targets = targets[1:]
+            if any(t in {"-1", "0", "-0"} for t in targets):
+                block(f"Blocked: kill -1 / kill 0 signals every process you own or your whole group.\n{KILL_HELP}")
+
+
+HEREDOC = re.compile(r"<<-?\s*(['\"]?)(\w+)\1[^\n]*\n.*?\n\s*\2\s*(?=\n|$)", re.S)
+
+
+def code_text(command):
+    """Command text without heredoc bodies and single-quoted strings (data, not code)."""
+    return re.sub(r"'[^']*'", "''", HEREDOC.sub("", command))
+
+
+def check_kill_text(command):
+    command = code_text(command)
+    if not re.search(r"\bkill\b", command):
+        return
+    for match in re.finditer(r"\bpgrep\b([^|;&)`]*)", command):
+        try:
+            args = shlex.split(match.group(1))
+        except ValueError:
+            args = match.group(1).split()
+        if not process_match_scoped(args):
+            block(f"Blocked: killing what pgrep matched by name can hit the user's apps.\n{KILL_HELP}")
+    if re.search(r"\bps\b[^;&]*\|\s*(grep|rg|awk)\b", command):
+        block(f"Blocked: killing PIDs picked from ps by name can hit the user's apps.\n{KILL_HELP}")
+
+
+def check_all(command, cwd):
+    check_kill_text(command)
+    for tokens in segments(HEREDOC.sub("", command)):
+        check(tokens, cwd)
+        check_kill(tokens)
+        # Code nested in `bash -c '...'`, `eval '...'` or `ssh host '...'`.
+        for prev, token in zip(tokens, tokens[1:]):
+            if prev in {"-c", "-lc", "eval"}:
+                check_all(token, cwd)
+        if os.path.basename(tokens[0]) == "ssh" and len(tokens) > 2:
+            check_all(tokens[-1], cwd)
+
+
 def main():
     payload = json.load(sys.stdin)
     command = payload.get("tool_input", {}).get("command", "")
     cwd = payload.get("cwd") or os.getcwd()
-    for tokens in segments(command):
-        check(tokens, cwd)
+    check_all(command, cwd)
 
 
 main()

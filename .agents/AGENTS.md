@@ -6,6 +6,7 @@ My email is always imranbarbhuiya.fsd@gmail.com, whatever account, tool or proje
 
 - Which account or provider a subagent or delegate runs on is my call in the chat. Use what I said last in the current thread; if I haven't said, don't ask, use your own native subagents. Never save it to memory, docs or briefs as a standing rule.
 - A SessionStart hook links every T3 scratch folder's memory to one shared scratch memory, so notes saved there carry over to later scratch threads. Save only facts that outlive the thread there (servers, hosts, access paths); facts about a project go in that project's memory.
+- When the auto-mode or browser permission classifier refuses an action, it doesn't mean the action isn't allowed. It means I didn't approve that exact action in enough detail. Don't give up, work around it, or hand it to me to do. Ask with the question tool: describe the exact action, its target and why it's needed, and ask whether you may do it. Once I approve, retry it. Never save a refusal to memory, docs or briefs as "not allowed", "blocked" or "the user has to do X". A delegate refused this way should report the exact action back, so the orchestrator can ask me.
 
 ## Git
 
@@ -20,6 +21,7 @@ Worktrees:
 - Only create one when it's actually needed.
 - Prefer symlinking installed or generated dirs (node_modules, .venv, Rust target) from the main checkout to save disk. Run a normal install instead when the symlink would point the worktree back at the main checkout or break tooling: monorepo workspace packages (their links resolve to the main checkout's packages), tools that reject symlinks, a worktree that needs different dependencies, and Bun projects (`bun install` clones files instead of copying them and costs almost no disk).
 - Before removing one, check `git -C <path> status --porcelain`. If anything there is work, commit it or ask me first.
+- Once a PR you opened is merged or closed, clean up without being asked: remove its worktree (after the status check above), delete the local and remote branch, and delete screenshots, recordings and build output you made for it. Cancel CI still running on that PR. Leave branches and worktrees another thread or person is still using. When you only open a PR and wait for review, delete the worktree's installed dirs (node_modules, .venv, target) to free disk; reinstall if you return to it.
 
 ## Shipping and CI
 
@@ -49,12 +51,11 @@ Screenshots and videos in a PR:
 
 ## Shell
 
-The Bash tool runs zsh, which breaks bash habits quietly:
-- unquoted `$VAR` is not word-split, so `for x in $LIST` runs once with the whole string
-- an unmatched glob is an error, not a literal
-- a word starting with `=` expands to a command path, so `echo ==x` fails
+Claude Code's Bash tool runs Homebrew bash 5, set by `CLAUDE_CODE_SHELL` in each profile's `settings.json`. My terminal and other agents' shells are zsh. If `echo $ZSH_VERSION` prints a version, you are in zsh: unquoted `$VAR` is not word-split, an unmatched glob is an error and a word starting with `=` expands to a command path, so run loops, arrays and variable expansion as `bash -c '...'` there.
 
-Run anything with loops, arrays or variable expansion as `bash -c '...'` or a bash script. In helper scripts, use `set -euo pipefail`.
+PATH and exported variables for both shells live in `~/.shellenv`. Add new ones there, not in `.zshrc` or `.bashrc`.
+
+In helper scripts, use `set -euo pipefail`.
 
 Search code with `rg` (`rg --files` to list files) rather than `grep -r` or `find | xargs grep`. It skips gitignored paths like `node_modules` and is much faster.
 
@@ -103,3 +104,7 @@ When the work is judged by how something looks or behaves in a browser (a Figma 
 - Never fetch a page's HTML and summarise it as verification. Client-rendered apps return a shell, and reading that markup invents elements that aren't there. If no browser is available, say the UI is unverified.
 
 When a task involved device, CI, deploy or live-backend verification, end with three groups: verified for real, verified only against mocks or tests, and not verified. Give the exact command or step to finish each unverified item.
+
+## Upstream bugs
+
+When a third-party library, tool, CLI, service or doc has a bug, missing feature or wrong docs, work around it as usual, and also list it in your final report so I can file an issue or PR upstream: what's wrong, the version, a minimal repro, and the workaround you used. Don't file it yourself.

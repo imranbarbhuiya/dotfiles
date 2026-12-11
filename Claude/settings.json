@@ -9,6 +9,9 @@
   "syncClaudeAiPlugins": false,
   "disableClaudeAiConnectors": true,
   "outputStyle": "Concise",
+  "env": {
+    "CLAUDE_CODE_SHELL": "/opt/homebrew/bin/bash"
+  },
   "enabledPlugins": {
     "figma@claude-plugins-official": true,
     "context-bar@claude-context-bar": true

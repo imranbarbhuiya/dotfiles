@@ -7,7 +7,7 @@ intentionally excluded.
 ## Contents
 
 - `CLAUDE.md` — symlink to the exact local instructions in `../.agents/AGENTS.md`
-- `settings.json` — shared defaults: Concise output, extended-context Opus, fullscreen TUI, local Figma/context-bar plugins, Remote Control off at startup, and no claude.ai skill/plugin sync or connectors
+- `settings.json` — shared defaults: Concise output, extended-context Opus, Bash tool on Homebrew Bash, fullscreen TUI, local Figma/context-bar plugins, Remote Control off at startup, and no claude.ai skill/plugin sync or connectors
 - `bin/skills-sync` — link shared skills into every local Claude profile
 - `bin/skills-doctor` — inspect missing skills, conflicts, invalid skills, and stale links without changing files
 - `bin/settings-sync` — merge the shared `settings.json` into every local profile's settings
@@ -36,7 +36,7 @@ ln -sf "$PWD/Claude/bin/clpersonal" "$HOME/.local/bin/clpersonal"
 ln -sf "$PWD/Claude/bin/clwork" "$HOME/.local/bin/clwork"
 ```
 
-The included Zsh configuration already adds `~/.local/bin` to `PATH`. Open a new
+The included shell environment (`shell/.shellenv`) already adds `~/.local/bin` to `PATH`. Open a new
 terminal tab after installing it. The copy commands keep existing profile files.
 The instruction links mirror the local chain: `~/.agents/AGENTS.md` → `~/.claude/CLAUDE.md` → each profile's
 `CLAUDE.md`. The repository uses a relative link so it works in any checkout.
@@ -71,6 +71,15 @@ ln -sfn "$HOME/.claude/hooks" "$HOME/.claude-work/hooks"
 ```
 
 For existing profiles, run `settings-sync` (below) to add the hook entries.
+
+## Bash tool shell
+
+`settings.json` sets `CLAUDE_CODE_SHELL` to `/opt/homebrew/bin/bash`, so the Bash tool runs
+Bash 5 while the terminal stays on Zsh. Models write Bash, and Zsh treats it differently: an
+unmatched glob is an error, unquoted `$VAR` is not word-split, and a word starting with `=`
+expands to a command path. Install it with `brew install bash`, and link `shell/.shellenv` and
+the `bash/` files from the repository README so Bash gets the same PATH as Zsh. Sessions started
+after the change use the new shell.
 
 ## Shared settings
 

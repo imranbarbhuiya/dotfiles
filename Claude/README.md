@@ -7,7 +7,7 @@ intentionally excluded.
 ## Contents
 
 - `CLAUDE.md` — symlink to the exact local instructions in `../.agents/AGENTS.md`
-- `settings.json` — shared defaults: Concise output, extended-context Opus, Bash tool on Homebrew Bash, fullscreen TUI, local Figma/context-bar plugins, Remote Control off at startup, and no claude.ai skill/plugin sync or connectors
+- `settings.json` — shared defaults: Concise output, extended-context Opus, Bash tool on Homebrew Bash, fullscreen TUI, Remote Control off at startup, and no claude.ai skill/plugin sync or connectors
 - `bin/skills-sync` — link shared skills into every local Claude profile
 - `bin/skills-doctor` — inspect missing skills, conflicts, invalid skills, and stale links without changing files
 - `bin/settings-sync` — merge the shared `settings.json` into every local profile's settings
@@ -188,6 +188,7 @@ which account uses them:
   "autoCompactEnabled": true,
   "switchModelsOnFlag": false,
   "enabledPlugins": {
+    "figma@claude-plugins-official": true,
     "swift-lsp@claude-plugins-official": true
   }
 }

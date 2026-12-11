@@ -12,18 +12,6 @@
   "env": {
     "CLAUDE_CODE_SHELL": "/opt/homebrew/bin/bash"
   },
-  "enabledPlugins": {
-    "figma@claude-plugins-official": true,
-    "context-bar@claude-context-bar": true
-  },
-  "extraKnownMarketplaces": {
-    "claude-context-bar": {
-      "source": {
-        "source": "github",
-        "repo": "imranbarbhuiya/claude-context-bar"
-      }
-    }
-  },
   "hooks": {
     "SessionStart": [
       {

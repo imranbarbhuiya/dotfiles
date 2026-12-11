@@ -4,7 +4,8 @@ Personal shell, editor, terminal, Git, and development-tool configuration.
 
 ## Current macOS setup
 
-- Zsh + Oh My Zsh
+- Zsh + Oh My Zsh for the terminal
+- Homebrew Bash 5 for Claude Code's Bash tool
 - Starship prompt
 - Ghostty / Cursor integrated terminal
 - JetBrainsMono Nerd Font
@@ -21,8 +22,9 @@ Personal shell, editor, terminal, Git, and development-tool configuration.
 
 | Path | Purpose |
 | --- | --- |
-| `zsh/` | Zsh startup files, PATH, fnm, Bun, Starship, and OrbStack |
-| `bash/` | Bash/profile startup files |
+| `shell/.shellenv` | PATH and exported variables shared by Zsh and Bash: Homebrew, fnm, Bun, Rust, Android, and Java |
+| `zsh/` | Zsh startup files: Oh My Zsh, Starship, completions, and OrbStack |
+| `bash/` | Bash startup files; they only load the shared environment |
 | `git/global-ignore` | Global Git ignore patterns |
 | `gh/config.yml` | GitHub CLI preferences without authentication |
 | `Codex/` | Portable Codex settings |
@@ -44,18 +46,26 @@ Personal shell, editor, terminal, Git, and development-tool configuration.
 Install the main tools:
 
 ```sh
-brew install starship fnm bun python@3.14 kubernetes-cli 1password-cli
+brew install bash starship fnm bun python@3.14 kubernetes-cli 1password-cli
 brew install --cask font-jetbrains-mono-nerd-font orbstack
 ```
 
 Install Oh My Zsh and `zsh-autosuggestions`, then link or copy the configs to their expected locations:
 
 ```sh
+ln -sf "$PWD/shell/.shellenv" "$HOME/.shellenv"
 ln -sf "$PWD/zsh/.zshrc" "$HOME/.zshrc"
+ln -sf "$PWD/zsh/.zprofile" "$HOME/.zprofile"
+ln -sf "$PWD/bash/.bashrc" "$HOME/.bashrc"
+ln -sf "$PWD/bash/.bash_profile" "$HOME/.bash_profile"
 mkdir -p "$HOME/.config"
 ln -sf "$PWD/starship.toml" "$HOME/.config/starship.toml"
 ln -sf "$PWD/.gitconfig" "$HOME/.gitconfig"
 ```
+
+Both shells get their PATH and exported variables from `~/.shellenv`, so a tool resolves to the
+same binary in either. Add new PATH entries and exports there; keep prompt, completions and
+other interactive setup in `.zshrc`.
 
 Restart the shell after changing Zsh configuration:
 
@@ -108,8 +118,7 @@ For the other configs, copy or link the matching paths after reviewing them:
 
 | Repository path | Local destination |
 | --- | --- |
-| `zsh/.zprofile`, `zsh/.zshenv` | `~/.zprofile`, `~/.zshenv` |
-| `bash/.bashrc`, `bash/.bash_profile` | Corresponding files in `~` |
+| `zsh/.zshenv` | `~/.zshenv` |
 | `git/global-ignore` | `~/.gitignore` |
 | `gh/config.yml` | `~/.config/gh/config.yml` |
 | `vscode-settings.json`, `vscode-keybindings.json` | Cursor or VS Code user settings/keybindings |

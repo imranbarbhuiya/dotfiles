@@ -1,0 +1,35 @@
+# Environment shared by zsh and bash: PATH and exported variables only.
+# Sourced from ~/.zprofile, ~/.zshrc and ~/.bashrc. Prompt, completions and
+# other interactive setup stay in each shell's own rc file.
+
+# Already loaded in this shell (a login zsh reads .zprofile, then .zshrc).
+[ -n "${_shellenv_loaded-}" ] && return
+_shellenv_loaded=1
+
+[ -x /opt/homebrew/bin/brew ] && eval "$(/opt/homebrew/bin/brew shellenv)"
+
+export EDITOR="cursor"
+export REACT_EDITOR="cursor"
+
+export BUN_INSTALL="$HOME/.bun"
+export ANDROID_HOME="$HOME/Library/Android/sdk"
+export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
+
+[ -n "${CARGO_TARGET_AARCH64_APPLE_DARWIN_RUNNER-}" ] || export CARGO_TARGET_AARCH64_APPLE_DARWIN_RUNNER='kache test-runner'
+
+PATH="$BUN_INSTALL/bin:/opt/homebrew/opt/rustup/bin:$HOME/.cargo/bin:$JAVA_HOME/bin:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$PATH:$HOME/.orbstack/bin"
+
+# fnm puts the active Node first and switches version on cd.
+if command -v fnm >/dev/null 2>&1; then
+    if [ -n "${ZSH_VERSION-}" ]; then
+        eval "$(fnm env --use-on-cd --corepack-enabled --shell zsh)"
+    elif [ -n "${BASH_VERSION-}" ]; then
+        eval "$(fnm env --use-on-cd --corepack-enabled --shell bash)"
+    fi
+fi
+
+PATH="$HOME/.local/lib/kache/shims:$HOME/.local/bin:$PATH"
+
+# Drop repeated entries, keeping the first of each.
+PATH=$(printf '%s' "$PATH" | awk -v RS=: '!seen[$0]++ { printf "%s%s", sep, $0; sep = ":" }')
+export PATH

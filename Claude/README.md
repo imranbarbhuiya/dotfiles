@@ -155,7 +155,7 @@ ln -sf "$PWD/Claude/bin/skills-doctor" "$HOME/.local/bin/skills-doctor"
 ```
 
 Both commands require Python 3 and discover `~/.claude` plus existing
-`~/.claude-*` directories automatically; no account names are configured.
+`~/.claude-*` (or `~/.claude_*`) directories automatically; no account names are configured.
 
 ```sh
 skills-sync

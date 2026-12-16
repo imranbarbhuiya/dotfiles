@@ -40,7 +40,7 @@ def main():
     shared = json.loads(SHARED.read_text())
     home = Path.home()
     drift = 0
-    for profile in [home / '.claude'] + sorted(p for p in home.glob('.claude-*') if p.is_dir()):
+    for profile in [home / '.claude'] + sorted(p for p in home.glob('.claude[-_]*') if p.is_dir()):
         file = profile / 'settings.json'
         before = json.loads(file.read_text()) if file.exists() else {}
         after = merge(json.loads(json.dumps(before)), shared)

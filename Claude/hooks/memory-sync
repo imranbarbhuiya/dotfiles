@@ -43,7 +43,7 @@ def synced_profiles():
 
 
 def all_profiles():
-    return [HOME / '.claude'] + sorted(p for p in HOME.glob('.claude-*') if p.is_dir())
+    return [HOME / '.claude'] + sorted(p for p in HOME.glob('.claude[-_]*') if p.is_dir())
 
 
 def target_for(profile, key, synced):

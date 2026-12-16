@@ -21,7 +21,7 @@ def main():
         if not entry.name.startswith('.') and entry.name not in skills:
             print(f'INVALID SOURCE: {entry} (no SKILL.md)')
             issues += 1
-    profiles = [home / '.claude'] + sorted(p for p in home.glob('.claude-*') if p.is_dir())
+    profiles = [home / '.claude'] + sorted(p for p in home.glob('.claude[-_]*') if p.is_dir())
     changed = 0
     for profile in profiles:
         directory = profile / 'skills'

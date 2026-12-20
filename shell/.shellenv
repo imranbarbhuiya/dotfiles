@@ -11,7 +11,7 @@ _shellenv_loaded=1
 # No GUI editor installed; agents drive git and other tools non-interactively.
 export EDITOR="true"
 export VISUAL="true"
-export REACT_EDITOR="cursor"
+export REACT_EDITOR="zed"
 
 export BUN_INSTALL="$HOME/.bun"
 export ANDROID_HOME="$HOME/Library/Android/sdk"

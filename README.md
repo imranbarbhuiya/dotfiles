@@ -7,7 +7,8 @@ Personal shell, editor, terminal, Git, and development-tool configuration.
 - Zsh + Oh My Zsh for the terminal
 - Homebrew Bash 5 for Claude Code's Bash tool
 - Starship prompt
-- Ghostty / Cursor integrated terminal
+- Rex terminal
+- Zed editor (AI features off)
 - JetBrainsMono Nerd Font
 - fnm for Node.js
 - Bun
@@ -32,8 +33,7 @@ Personal shell, editor, terminal, Git, and development-tool configuration.
 | `starship.toml` | Starship prompt and Git status styling |
 | `.gitconfig` | Global Git behavior, signing, aliases, rebase and diff defaults; no interactive editor, so agents commit and rebase without prompts |
 | `.gitignore` | Local and sensitive state exclusions |
-| `vscode-settings.json` | Cursor / VS Code editor and terminal settings |
-| `vscode-keybindings.json` | Cursor / VS Code keybindings |
+| `zed/settings.json` | Zed editor settings |
 | `docker/local-dev/` | Shared local Postgres, Redis, MongoDB, RabbitMQ, and MinIO for every project |
 | `t3code/` | T3 Code themes (Nightfall, Snowfall), their background images and the scripts that draw them |
 | `Claude/` | Shared Claude Code defaults, global instructions, launchers, and skill sync/doctor commands |
@@ -47,7 +47,7 @@ Install the main tools:
 
 ```sh
 brew install bash starship fnm bun python@3.14 kubernetes-cli 1password-cli
-brew install --cask font-jetbrains-mono-nerd-font orbstack
+brew install --cask font-jetbrains-mono-nerd-font orbstack zed
 ```
 
 Install Oh My Zsh and `zsh-autosuggestions`, then link or copy the configs to their expected locations:
@@ -109,8 +109,7 @@ Secrets, authentication state, local agent state, sessions, databases, logs, soc
 
 ## Additional development configs
 
-The editor settings mirror Cursor's user settings and keybindings. Private SSH
-host mappings are omitted from the editor snapshot. Git configuration includes
+Git configuration includes
 SSH signing through 1Password and rewrites GitHub HTTPS URLs to SSH; it
 contains a public signing key, not private key material.
 
@@ -121,7 +120,7 @@ For the other configs, copy or link the matching paths after reviewing them:
 | `zsh/.zshenv` | `~/.zshenv` |
 | `git/global-ignore` | `~/.gitignore` |
 | `gh/config.yml` | `~/.config/gh/config.yml` |
-| `vscode-settings.json`, `vscode-keybindings.json` | Cursor or VS Code user settings/keybindings |
+| `zed/settings.json` | `~/.config/zed/settings.json` |
 | `Codex/config.toml` | Merge into `~/.codex/config.toml` |
 | `.agents/AGENTS.md` | `~/.agents/AGENTS.md` |
 | `Claude/CLAUDE.md` | Symlink to the shared instructions; see `Claude/README.md` |
@@ -131,5 +130,5 @@ changes before committing them. Package-manager authentication files, SSH host
 configs, private project permissions, app-managed paths, and conversation/runtime
 state remain local. OpenCode custom-provider settings and service credentials,
 package-manager auth-only files, and generated shell integrations are excluded.
-Ghostty currently uses its defaults; its generated comment-only
-template is not copied. The existing Windows configs are retained.
+Rex keeps its settings in app preferences, so there is no Rex config file to
+copy. The existing Windows configs are retained.

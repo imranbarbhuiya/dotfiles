@@ -12,7 +12,7 @@
 [init]
 	defaultBranch = main
 [core]
-	editor = cursor --wait
+	editor = true
 	autocrlf = false
 	ignorecase = false
 	symlinks = true
@@ -54,3 +54,5 @@
 	allowedSignersFile = ~/.ssh/allowed_signers
 [url "git@github.com:"]
 	insteadOf = https://github.com/
+[sequence]
+	editor = true

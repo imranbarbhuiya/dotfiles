@@ -8,7 +8,9 @@ _shellenv_loaded=1
 
 [ -x /opt/homebrew/bin/brew ] && eval "$(/opt/homebrew/bin/brew shellenv)"
 
-export EDITOR="cursor"
+# No GUI editor installed; agents drive git and other tools non-interactively.
+export EDITOR="true"
+export VISUAL="true"
 export REACT_EDITOR="cursor"
 
 export BUN_INSTALL="$HOME/.bun"

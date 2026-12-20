@@ -30,7 +30,7 @@ Personal shell, editor, terminal, Git, and development-tool configuration.
 | `Codex/` | Portable Codex settings |
 | `.agents/AGENTS.md` | Exact local shared agent instructions |
 | `starship.toml` | Starship prompt and Git status styling |
-| `.gitconfig` | Global Git behavior, signing, aliases, rebase and diff defaults |
+| `.gitconfig` | Global Git behavior, signing, aliases, rebase and diff defaults; no interactive editor, so agents commit and rebase without prompts |
 | `.gitignore` | Local and sensitive state exclusions |
 | `vscode-settings.json` | Cursor / VS Code editor and terminal settings |
 | `vscode-keybindings.json` | Cursor / VS Code keybindings |

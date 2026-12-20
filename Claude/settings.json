@@ -10,7 +10,8 @@
   "disableClaudeAiConnectors": true,
   "outputStyle": "Concise",
   "env": {
-    "CLAUDE_CODE_SHELL": "/opt/homebrew/bin/bash"
+    "CLAUDE_CODE_SHELL": "/opt/homebrew/bin/bash",
+    "CLAUDE_CODE_ENABLE_CFC": "0"
   },
   "hooks": {
     "SessionStart": [

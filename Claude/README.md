@@ -7,7 +7,7 @@ intentionally excluded.
 ## Contents
 
 - `CLAUDE.md` — symlink to the exact local instructions in `../.agents/AGENTS.md`
-- `settings.json` — shared defaults: Concise output, extended-context Opus with a 1M auto-compact window, Bash tool on Homebrew Bash, fullscreen TUI, Remote Control off at startup, and no claude.ai skill/plugin sync or connectors
+- `settings.json` — shared defaults: Concise output, extended-context Opus with a 1M auto-compact window, Bash tool on Homebrew Bash, fullscreen TUI, Remote Control off at startup, Claude in Chrome off (agents use the shared browse MCP instead), and no claude.ai skill/plugin sync or connectors
 - `bin/skills-sync` — link shared skills into every local Claude profile
 - `bin/skills-doctor` — inspect missing skills, conflicts, invalid skills, and stale links without changing files
 - `bin/settings-sync` — merge the shared `settings.json` into every local profile's settings

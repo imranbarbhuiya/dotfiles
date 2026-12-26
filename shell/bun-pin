@@ -1,0 +1,35 @@
+#!/bin/bash
+set -euo pipefail
+
+# Install as bun and bunx. Only select binaries installed by the user.
+tool=${0##*/}
+root="$HOME/.local/share/bun-pins"
+dir=$PWD
+while :; do
+    if [[ -f "$dir/package.json" ]]; then
+        manager=$(jq -r '.packageManager // empty' "$dir/package.json" 2>/dev/null) || break
+        if [[ -n $manager ]]; then
+            if [[ $manager =~ ^bun@([0-9]+\.[0-9]+\.[0-9]+)(\+sha[0-9]+\.[0-9a-fA-F]+)?$ ]]; then
+                bin="$root/versions/${BASH_REMATCH[1]}"
+                if [[ -x "$bin/$tool" ]]; then
+                    export PATH="$bin:$PATH"
+                    exec "$bin/$tool" "$@"
+                fi
+            fi
+            break
+        fi
+    fi
+    [[ $dir != / && ! -e "$dir/.git" ]] || break
+    dir=${dir%/*}
+    dir=${dir:-/}
+done
+
+# Preserve the normal PATH order, skipping the selector even if it is linked twice.
+IFS=: read -r -a dirs <<< "$PATH"
+for bin in "${dirs[@]}"; do
+    if [[ -n $bin && -x "$bin/$tool" && ! "$bin/$tool" -ef "$0" ]]; then
+        exec "$bin/$tool" "$@"
+    fi
+done
+printf 'No underlying %s installation found on PATH.\n' "$tool" >&2
+exit 127

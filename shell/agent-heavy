@@ -1,0 +1,23 @@
+#!/usr/bin/env python3
+"""Serialize large, foreground verification commands across local agents."""
+import fcntl
+import os
+from pathlib import Path
+import sys
+
+if len(sys.argv) < 2:
+    sys.exit("Usage: agent-heavy <command> [args...]")
+
+if not os.environ.get("AGENT_HEAVY_ACTIVE"):
+    directory = Path.home() / ".cache" / "agent-heavy"
+    directory.mkdir(mode=0o700, parents=True, exist_ok=True)
+    lock = os.open(directory / "slot", os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW, 0o600)
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        print("Waiting for the current local verification to finish.", file=sys.stderr, flush=True)
+        fcntl.flock(lock, fcntl.LOCK_EX)
+    os.set_inheritable(lock, True)
+    os.environ["AGENT_HEAVY_ACTIVE"] = "1"
+
+os.execvp(sys.argv[1], sys.argv[1:])

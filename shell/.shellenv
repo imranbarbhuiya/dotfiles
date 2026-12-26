@@ -14,6 +14,9 @@ export VISUAL="true"
 export REACT_EDITOR="zed"
 
 export BUN_INSTALL="$HOME/.bun"
+export TURBO_CONCURRENCY="${TURBO_CONCURRENCY:-2}"
+export VITEST_MAX_WORKERS="${VITEST_MAX_WORKERS:-2}"
+export RAYON_NUM_THREADS="${RAYON_NUM_THREADS:-2}"
 export ANDROID_HOME="$HOME/Library/Android/sdk"
 export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
 
@@ -31,6 +34,9 @@ if command -v fnm >/dev/null 2>&1; then
 fi
 
 PATH="$HOME/.local/lib/kache/shims:$HOME/.local/bin:$PATH"
+if [ -x "$HOME/.local/share/bun-pins/bin/bun" ]; then
+    PATH="$HOME/.local/share/bun-pins/bin:$PATH"
+fi
 
 # Drop repeated entries, keeping the first of each.
 PATH=$(printf '%s' "$PATH" | awk -v RS=: '!seen[$0]++ { printf "%s%s", sep, $0; sep = ":" }')

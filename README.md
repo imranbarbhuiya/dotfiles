@@ -24,6 +24,8 @@ Personal shell, editor, terminal, Git, and development-tool configuration.
 | Path | Purpose |
 | --- | --- |
 | `shell/.shellenv` | PATH and exported variables shared by Zsh and Bash: Homebrew, fnm, Bun, Rust, Android, and Java |
+| `shell/bun-pin` | Select a locally installed Bun version from a project's package manager field |
+| `shell/agent-heavy` | Run one large verification job at a time across local agents |
 | `zsh/` | Zsh startup files: Oh My Zsh, Starship, completions, and OrbStack |
 | `bash/` | Bash startup files; they only load the shared environment |
 | `git/global-ignore` | Global Git ignore patterns |
@@ -66,6 +68,35 @@ ln -sf "$PWD/.gitconfig" "$HOME/.gitconfig"
 Both shells get their PATH and exported variables from `~/.shellenv`, so a tool resolves to the
 same binary in either. Add new PATH entries and exports there; keep prompt, completions and
 other interactive setup in `.zshrc`.
+
+### Local builds and Bun versions
+
+Turbo, Vitest and Rayon default to two workers each. Explicit environment settings take precedence.
+Use `agent-heavy <command> [args...]` for large foreground jobs. It waits for a per-user file lock
+and passes through the command's exit status. Keep long-lived servers outside the queue.
+
+Install the helpers before starting a new shell. The Bun selector needs `jq`.
+
+```sh
+pins="$HOME/.local/share/bun-pins"
+mkdir -p "$pins/bin" "$HOME/.local/bin"
+install -m 755 shell/agent-heavy "$HOME/.local/bin/agent-heavy"
+install -m 755 shell/bun-pin "$pins/bin/bun"
+ln -sf bun "$pins/bin/bunx"
+```
+
+To register a trusted Bun binary, set `binary` to its absolute path and run the following in the same shell.
+
+```sh
+version=$("$binary" --version)
+mkdir -p "$pins/versions/$version"
+install -m 755 "$binary" "$pins/versions/$version/bun"
+ln -sf bun "$pins/versions/$version/bunx"
+```
+
+Both commands look for the nearest `packageManager` field up to the Git root. An exact
+`bun@x.y.z` pin selects that registered version. Unregistered versions and unpinned projects
+use the normal installation. The selector makes no downloads.
 
 Restart the shell after changing Zsh configuration:
 

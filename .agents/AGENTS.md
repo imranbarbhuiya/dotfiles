@@ -99,6 +99,9 @@ My Mac must stay quiet and usable while agents test:
 
 ## Verification
 
+- Use completion notifications and process handles for long jobs. Keep the exit status and read new output or the failing step. Use the PR watcher for CI.
+- For large builds or full suites, use the project's authorized remote runner when it has one. On this Mac, prefix heavy foreground checks with `agent-heavy` when available so agents take turns. Keep quick checks and dev servers outside that queue.
+
 When the work is judged by how something looks or behaves in a browser (a Figma design, a reference URL, comparing a screen, checking a change works), drive a real browser: navigate, click into the state you need, read the DOM, screenshot if I need to see it.
 - Use the browser tools this session already has. Only if none are available, use the Playwright copy at `~/.local/share/playwright` (browsers in `~/Library/Caches/ms-playwright`), loaded by absolute path with `require(process.env.HOME + '/.local/share/playwright/node_modules/playwright')` and `chromiumSandbox: true`. Its Chromium is security-patched: never run `playwright install` or install Playwright. If it's missing or won't launch, ask me.
 - Never fetch a page's HTML and summarise it as verification. Client-rendered apps return a shell, and reading that markup invents elements that aren't there. If no browser is available, say the UI is unverified.

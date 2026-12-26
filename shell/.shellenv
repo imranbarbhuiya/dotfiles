@@ -1,6 +1,16 @@
 # Environment shared by zsh and bash: PATH and exported variables only.
-# Sourced from ~/.zprofile, ~/.zshrc and ~/.bashrc. Prompt, completions and
-# other interactive setup stay in each shell's own rc file.
+# Noninteractive zsh commands need the tool defaults without starting brew or fnm.
+export TURBO_CONCURRENCY="${TURBO_CONCURRENCY:-2}"
+export VITEST_MAX_WORKERS="${VITEST_MAX_WORKERS:-2}"
+export RAYON_NUM_THREADS="${RAYON_NUM_THREADS:-2}"
+
+if [ "${1-}" = --command-only ]; then
+    case ":${PATH-}:" in
+        *":$HOME/.local/share/bun-pins/bin:"*) ;;
+        *) [ ! -x "$HOME/.local/share/bun-pins/bin/bun" ] || export PATH="$HOME/.local/share/bun-pins/bin:${PATH-}" ;;
+    esac
+    return 0
+fi
 
 # Already loaded in this shell (a login zsh reads .zprofile, then .zshrc).
 [ -n "${_shellenv_loaded-}" ] && return
@@ -14,9 +24,6 @@ export VISUAL="true"
 export REACT_EDITOR="zed"
 
 export BUN_INSTALL="$HOME/.bun"
-export TURBO_CONCURRENCY="${TURBO_CONCURRENCY:-2}"
-export VITEST_MAX_WORKERS="${VITEST_MAX_WORKERS:-2}"
-export RAYON_NUM_THREADS="${RAYON_NUM_THREADS:-2}"
 export ANDROID_HOME="$HOME/Library/Android/sdk"
 export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
 

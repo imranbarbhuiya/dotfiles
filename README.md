@@ -56,6 +56,7 @@ Install Oh My Zsh and `zsh-autosuggestions`, then link or copy the configs to th
 
 ```sh
 ln -sf "$PWD/shell/.shellenv" "$HOME/.shellenv"
+ln -sf "$PWD/zsh/.zshenv" "$HOME/.zshenv"
 ln -sf "$PWD/zsh/.zshrc" "$HOME/.zshrc"
 ln -sf "$PWD/zsh/.zprofile" "$HOME/.zprofile"
 ln -sf "$PWD/bash/.bashrc" "$HOME/.bashrc"
@@ -72,6 +73,7 @@ other interactive setup in `.zshrc`.
 ### Local builds and Bun versions
 
 Turbo, Vitest and Rayon default to two workers each. Explicit environment settings take precedence.
+Noninteractive `zsh -c` commands load just these defaults and the Bun selector.
 Use `agent-heavy <command> [args...]` for large foreground jobs. It waits for a per-user file lock
 and passes through the command's exit status. Keep long-lived servers outside the queue.
 

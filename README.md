@@ -134,7 +134,7 @@ local-only defaults and every port listens on `127.0.0.1`.
 
 The `Claude/` directory contains public-safe generic configuration only. Authentication, sessions, history, MCP state, and device-specific state are intentionally excluded.
 
-The `clpersonal` and `clwork` executables select separate config directories and forward all Claude arguments without shell aliases. The shared settings use Concise output. `skills-sync` links `~/.agents/skills` into all local Claude profiles, and `skills-doctor` checks their links without changes. For setup details, see `Claude/README.md`.
+The `clpersonal` and `clwork` executables select separate config directories and forward all Claude arguments without shell aliases. `skills-sync` links `~/.agents/skills` into all local Claude profiles, and `skills-doctor` checks their links without changes. For setup details, see `Claude/README.md`.
 
 ## Notes
 

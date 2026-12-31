@@ -7,7 +7,7 @@ intentionally excluded.
 ## Contents
 
 - `CLAUDE.md` — symlink to the exact local instructions in `../.agents/AGENTS.md`
-- `settings.json` — shared defaults: Concise output, extended-context Opus with a 1M auto-compact window, Bash tool on Homebrew Bash, fullscreen TUI, Remote Control off at startup, Claude in Chrome off (agents use the shared browse MCP instead), and no claude.ai skill/plugin sync or connectors
+- `settings.json` — shared defaults: extended-context Opus with a 1M auto-compact window, Bash tool on Homebrew Bash, fullscreen TUI, Remote Control off at startup, Claude in Chrome off (agents use the shared browse MCP instead), and no claude.ai skill/plugin sync or connectors
 - `bin/skills-sync` — link shared skills into every local Claude profile
 - `bin/skills-doctor` — inspect missing skills, conflicts, invalid skills, and stale links without changing files
 - `bin/settings-sync` — merge the shared `settings.json` into every local profile's settings
@@ -128,14 +128,6 @@ Files that differ between profiles are reported as conflicts and left in place;
 `memory-sync --hook` at SessionStart, which syncs again and links a new folder's memory.
 A newly linked folder's index isn't loaded in that first session, so the hook prints it
 into the session context.
-
-## Concise output
-
-The shared settings select Claude Code's built-in Concise output style with
-`"outputStyle": "Concise"`. Use Claude Code v2.1.237 or later. For existing
-profiles, merge this field into each profile's `settings.json`; keep its other
-settings and authentication state. New profiles can start from the shared
-settings above. Project settings can override the user-level output style.
 
 ## Shared skills
 
